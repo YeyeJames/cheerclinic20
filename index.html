@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>佳樂診所治療排程預約系統</title>
+    
+    <script>
+      // 強化診斷：捕捉所有可能的載入錯誤
+      function showSystemError(title, message) {
+        const root = document.getElementById('root');
+        if (root) {
+          root.innerHTML = `
+            <div style="padding: 40px; font-family: system-ui, -apple-system, sans-serif; text-align: center; color: #444;">
+              <div style="font-size: 64px; margin-bottom: 24px;">🚧</div>
+              <h2 style="margin-bottom: 12px; font-weight: 800; color: #1f2937;">${title}</h2>
+              <div style="background: #fff1f2; border: 1px solid #fec1c1; padding: 24px; border-radius: 20px; display: inline-block; text-align: left; max-width: 90%; margin: 20px auto; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);">
+                <p style="margin-top:0; font-weight: bold; color: #991b1b;">詳細診斷資訊：</p>
+                <code style="color: #b91c1c; font-size: 13px; word-break: break-all; font-family: monospace;">${message}</code>
+              </div>
+              <p style="color: #6b7280; font-size: 14px; margin-top: 20px;">
+                提示：若您在 GitHub Pages 上看到此訊息，請確保網址包含專案名稱且大小寫正確。
+              </p>
+              <button onclick="window.location.reload()" style="margin-top: 24px; padding: 14px 28px; background: #f9e076; border: none; border-radius: 16px; font-weight: 800; cursor: pointer; transition: transform 0.2s; box-shadow: 0 4px 6px -1px rgba(249, 224, 118, 0.4);">
+                重新啟動系統
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      // 監聽資源載入失敗 (例如 404)
+      window.addEventListener('error', function(e) {
+        if (e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
+          const url = e.target.src || e.target.href;
+          showSystemError('檔案載入失敗', `無法讀取檔案: ${url}\n這通常是因為路徑錯誤或伺服器回傳了 404。`);
+        }
+      }, true);
+
+      // 監聽模組解析錯誤 (例如 Import Map 衝突)
+      window.addEventListener('unhandledrejection', function(e) {
+        console.error('Unhandled Promise Rejection:', e.reason);
+        showSystemError('模組解析錯誤', e.reason ? e.reason.message : '載入核心套件時發生非同步錯誤，請檢查網路。');
+      });
+
+      // 捕捉執行期同步錯誤
+      window.onerror = function(msg, url, line, col, error) {
+        showSystemError('執行期系統錯誤', `${msg}\n位置: ${url}:${line}:${col}`);
+        return false;
+      };
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 核心補丁：讓瀏覽器支援 Import Map -->
+    <script async src="https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { cheer: { yellow: '#f9e076', orange: '#ffb85f', dark: '#44403c', light: '#fffbf0' } },
+            fontFamily: { sans: ['"Noto Sans TC"', 'Nunito', 'sans-serif'] },
+            borderRadius: { '4xl': '2.5rem', '5xl': '3rem' }
+          }
+        }
+      }
+    </script>
+
+    <!-- 精確定義 Import Map，移除所有導致衝突的重複路徑 -->
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime",
+    "lucide-react": "https://esm.sh/lucide-react@0.463.0?bundle&deps=react@19.0.0",
+    "recharts": "https://esm.sh/recharts@2.13.3?deps=react@19.0.0,react-dom@19.0.0",
+    "date-fns": "https://esm.sh/date-fns@4.1.0",
+    "date-fns/locale": "https://esm.sh/date-fns@4.1.0/locale",
+    "firebase/app": "https://esm.sh/firebase@10.8.1/app",
+    "firebase/firestore": "https://esm.sh/firebase@10.8.1/firestore",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "date-fns/": "https://esm.sh/date-fns@^4.1.0/",
+    "firebase/": "https://esm.sh/firebase@^12.9.0/"
+  }
+}
+</script>
+    
+    <style>
+      body { background-color: #fdfaf6; margin: 0; padding: 0; font-family: 'Noto Sans TC', sans-serif; overflow-x: hidden; }
+      #root:empty::before {
+        content: "佳樂診所系統啟動中...";
+        display: flex; justify-content: center; align-items: center;
+        height: 100vh; color: #a8a29e; font-weight: 500;
+        letter-spacing: 0.15em;
+        animation: pulse 1.5s infinite ease-in-out;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+      @media print { .no-print { display: none !important; } }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <!-- 這裡使用相對路徑，確保在 GitHub Pages 的子目錄中也能正確定位 -->
+    <script type="module" src="index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
